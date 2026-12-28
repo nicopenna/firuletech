@@ -125,7 +125,8 @@ fieldset input{position:absolute;opacity:0}fieldset label:has(:checked){backgrou
 .fe{background:var(--sun)}.fe ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:22px}.fe b{display:block;font:700 40px/1 "Oleo Script",serif;margin-bottom:6px}
 @media(max-width:760px){.fe ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 details{border-bottom:2px solid #e3b9b0}summary{cursor:pointer;padding:16px 0;font-weight:800;font-size:19px}details p{padding-bottom:18px;max-width:68ch}
-footer{background:var(--red);color:#fff}footer .btn{margin:18px 0 22px}footer p{max-width:62ch}
+.fijo{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:26px;background:#0b6b3a;color:#fff;border:2px solid #fff;font-weight:800;text-decoration:none;box-shadow:0 4px 14px #0006}
+footer{padding-bottom:100px!important}footer{background:var(--red);color:#fff}footer .btn{margin:18px 0 22px}footer p{max-width:62ch}
 </style>
 <section class="band fe"><div class="in"><h2>Fechas para vestir la vidriera en 2027</h2><ul>
 <li><b>14 feb</b>San Valentín. Reservá hasta el 5 de febrero.</li><li><b>8 mar</b>Día de la Mujer. Reservá hasta el 1 de marzo.</li><li><b>28 mar</b>Pascua. Reservá hasta el 19 de marzo.</li><li><b>20 jun</b>Día del Padre. Reservá hasta el 11 de junio.</li></ul></div></section>
@@ -138,6 +139,7 @@ footer{background:var(--red);color:#fff}footer .btn{margin:18px 0 22px}footer p{
 
 <footer class="band"><div class="in"><h2>Mandame una foto de tu vidriera</h2><p>Te devuelvo el boceto encima, sin costo.</p><a class="btn" href="https://wa.me/5491126021684?text=Hola%20Firuletech%2C%20quiero%20un%20boceto%20para%20mi%20vidriera">Escribir por WhatsApp</a>
 <p>WhatsApp 11 2602-1684<br>Núñez, Saavedra, Belgrano, Coghlan y Vicente López<br><span id="vis"></span></p></div></footer>
+<a class="fijo" id="fijo" href="https://wa.me/5491126021684?text=Hola%20Firuletech%2C%20quiero%20un%20boceto%20para%20mi%20vidriera"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.500 19z"/></svg>WhatsApp</a>
 
 <script>{
 const $=i=>document.getElementById(i),W='https://wa.me/5491126021684?text=';
@@ -152,7 +154,7 @@ const bot=(x,y)=>{$('bot').setAttribute('transform',`translate(${x} ${y})`);for(
 const step=n=>{t0=t0||n;const p=Math.min(1,(n-t0)/7000);$('cr').setAttribute('width',p<1?95+p*375:600);const k=p*14*Math.PI;bot(95+p*375+16*Math.sin(k*1.7),p<1?305+42*Math.sin(k):372);if(p<1)raf=requestAnimationFrame(step)};
 const draw=()=>{const r=document.querySelector('[name=est]:checked'),n=$('nom').value.trim()||'Tu local';
 T.textContent=n;T.setAttribute('font-family',r.dataset.f);T.setAttribute('font-size',100);const w=T.getBBox().width||400;T.setAttribute('font-size',Math.min(112,100*430/w));
-$('wa').href=W+encodeURIComponent(`Hola Firuletech, quiero un boceto para mi vidriera. Local: ${n}. Letra: ${r.value}.${logo?` Tengo mi logo en SVG (${logo}) y te lo adjunto en este chat.`:''}`);
+$('wa').href=$('fijo').href=W+encodeURIComponent(`Hola Firuletech, quiero un boceto para mi vidriera. Local: ${n}. Letra: ${r.value}.${logo?` Tengo mi logo en SVG (${logo}) y te lo adjunto en este chat.`:''}`);
 if(!quiet){T.style.animation='none';T.getBoundingClientRect();T.style.animation='';cancelAnimationFrame(raf);t0=0;raf=requestAnimationFrame(step)}};
 $('f').addEventListener('input',e=>{if(e.target.id!=='svg')draw()});
 /* logo SVG: se procesa en el navegador, no se sube a ningún servidor */
