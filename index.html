@@ -2,7 +2,7 @@
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Firuletech, vidrieras dibujadas</title>
-<meta name="claude:search" content="Landing page de un servicio que dibuja vidrieras de comercios con un plotter vertical y marcador acrílico en Núñez, Buenos Aires. El visitante escribe el nombre de su local, lo ve dibujado en una vidriera animada, elige estilo y pide el boceto por WhatsApp. Colores rojo carmín, blanco y amarillo; incluye precios, estilos con fotos, fechas y preguntas frecuentes.">
+<meta name="claude:search" content="Landing page de un servicio que dibuja vidrieras de comercios con un plotter vertical y marcador acrílico en Núñez, Buenos Aires. El visitante escribe el nombre de su local, lo ve dibujado en una vidriera animada, elige estilo y pide el boceto por WhatsApp. Colores rojo carmín, blanco y amarillo; incluye tamaños, estilos con fotos, fechas y preguntas frecuentes.">
 <meta name="description" content="Un robot dibuja tu vidriera con marcador acrílico. Fileteado, letras e ilustraciones que cambiás cada temporada. Núñez, Saavedra, Belgrano, Coghlan y Vicente López.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Londrina+Solid:wght@400&family=Oleo+Script:wght@400;700&family=Rye&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +44,7 @@ fieldset input{position:absolute;opacity:0}fieldset label:has(:checked){backgrou
 [hidden]{display:none!important}
 </style>
 <header class="band top"><div class="in">
-<nav><b>Firuletech</b><a href="#estilos">Estilos</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
+<nav><b>Firuletech</b><a href="#estilos">Estilos</a><a href="#tamanos">Tamaños</a><a href="#preguntas">Preguntas</a></nav>
 <div class="hero">
 <div>
 <h1>Un robot dibuja tu vidriera</h1>
@@ -66,10 +66,10 @@ fieldset input{position:absolute;opacity:0}fieldset label:has(:checked){backgrou
 <rect x="34" y="104" width="532" height="396" fill="#4f0513"/><rect x="46" y="116" width="508" height="372" fill="url(#g)"/>
 <g fill="#ffd98a"><circle cx="150" cy="196" r="13"/><circle cx="450" cy="196" r="13"/></g><g stroke="#0c1a1a" stroke-width="3"><path d="M150 116v68M450 116v68"/></g><path d="M46 446H554V488H46z" fill="#0f1f1e"/><path d="M72 446v-34h54v34zM470 446v-46h20v46zM498 446v-60h16v60z" fill="#0f1f1e"/>
 <path d="M60 488L210 116H290L140 488zM330 488L480 116H504L354 488z" fill="#fff" opacity=".07"/>
-<use href="#orn"/><use href="#orn" transform="matrix(-1 0 0 1 600 0)"/>
-<g class="ln" stroke-width="4"><path class="d" pathLength="1" d="M300 218C280 200 252 200 244 218C240 230 256 236 260 224M300 218C320 200 348 200 356 218C360 230 344 236 340 224M300 212C288 196 290 180 300 168C310 180 312 196 300 212"/></g>
+<g id="fir"><use href="#orn"/><use href="#orn" transform="matrix(-1 0 0 1 600 0)"/>
+<g class="ln" stroke-width="4"><path class="d" pathLength="1" d="M300 218C280 200 252 200 244 218C240 230 256 236 260 224M300 218C320 200 348 200 356 218C360 230 344 236 340 224M300 212C288 196 290 180 300 168C310 180 312 196 300 212"/></g></g>
 <text id="txt" class="ln t" x="300" y="336" text-anchor="middle" stroke-width="3.4" font-family="Oleo Script" font-size="100">Tu local</text>
-<clipPath id="cl"><rect id="cr" x="0" y="0" width="600" height="560"/></clipPath><image id="lg" x="140" y="228" width="320" height="166" preserveAspectRatio="xMidYMid meet" clip-path="url(#cl)" hidden/>
+<clipPath id="cl"><rect id="cr" x="0" y="0" width="600" height="560"/></clipPath><image id="lg" x="110" y="215" width="380" height="225" preserveAspectRatio="xMidYMid meet" clip-path="url(#cl)" hidden/>
 <g stroke="#f4f4f4" stroke-width="2.5"><line id="c1" x1="66" y1="136" x2="470" y2="372"/><line id="c2" x1="534" y1="136" x2="470" y2="372"/></g>
 <g fill="#111"><rect x="50" y="120" width="32" height="32" rx="4"/><rect x="518" y="120" width="32" height="32" rx="4"/></g><g fill="#c9ced0"><circle cx="66" cy="136" r="8"/><circle cx="534" cy="136" r="8"/></g>
 <g id="bot" transform="translate(470 372)"><circle r="25" fill="#111"/><circle r="25" fill="none" stroke="#ffc81e" stroke-width="4"/><rect x="-6" y="-19" width="12" height="38" rx="3" fill="#fff"/><rect x="-6" y="-19" width="12" height="11" rx="3" fill="#a90f2b"/></g>
@@ -106,20 +106,20 @@ fieldset input{position:absolute;opacity:0}fieldset label:has(:checked){backgrou
 .pr article{display:flex;flex-direction:column}
 .esc{height:270px;display:flex;align-items:flex-end;background:#f3d9d2;border-bottom:8px solid var(--red);padding-left:20px}
 .esc i{display:grid;place-items:center;background:var(--glass);color:#fff;border:3px solid #fff;font:600 15px Figtree,sans-serif;text-align:center}
-.pr h3{margin:16px 0 2px}.pr strong{font:800 38px/1.1 Figtree,sans-serif;color:var(--red);margin-top:10px}
+.pr h3{margin:16px 0 2px}.pr a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:800}
 .abo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}.abo div{background:var(--red);color:#fff;padding:24px;border-radius:6px}.abo strong{display:block;font-size:30px;margin:6px 0}
 .cond{margin-top:24px;max-width:75ch}
 @media(max-width:700px){.pr,.abo{grid-template-columns:minmax(0,1fr)}.esc{height:220px}.esc i{zoom:.8}}
 </style>
-<section class="band" id="precios"><div class="in"><h2>Precio por dibujo, con diseño incluido</h2>
-<p class="lead">Para dibujos de línea en blanco. Los rectángulos están a escala entre sí.</p>
+<section class="band" id="tamanos"><div class="in"><h2>Tres tamaños, con diseño incluido</h2>
+<p class="lead">Los rectángulos están a escala entre sí. Elegí el más parecido a tu vidriera y te paso el precio.</p>
 <div class="pr">
-<article><div class="esc"><i style="width:90px;height:120px">60 × 80 cm</i></div><h3>Chico</h3><p>Hasta 0,5 m². Nombre, horarios o una promo.</p><strong>$30.000</strong></article>
-<article><div class="esc"><i style="width:120px;height:180px">80 × 120 cm</i></div><h3>Mediano</h3><p>Hasta 1 m². Nombre con ornamentos o ilustración.</p><strong>$40.000</strong></article>
-<article><div class="esc"><i style="width:170px;height:241px">1,20 × 1,70 m</i></div><h3>Grande</h3><p>Hasta 1,20 × 1,70 m. La vidriera es el dibujo.</p><strong>$55.000</strong></article></div>
-<div class="abo"><div><h3>Vidriera de temporada</h3><strong>$35.000 por mes</strong>Un dibujo mediano nuevo cada mes, con el borrado del anterior incluido. Mínimo 3 meses.</div>
-<div><h3>Robot en vivo</h3><strong>A cotizar</strong>El robot dibuja durante tu inauguración o evento, con la gente mirando.</div></div>
-<p class="cond">Los precios son para dibujos de línea en blanco. Los colores se cotizan según el diseño. Las figuras muy rellenas llevan más tinta y tiempo, y se cotizan aparte. Precio final con factura C. Se reserva con una seña del 50 %. Borrado suelto: $15.000.</p></div></section>
+<article><div class="esc"><i style="width:90px;height:120px">60 × 80 cm</i></div><h3>Chico</h3><p>Hasta 0,5 m². Nombre, horarios o una promo.</p><a href="https://wa.me/5491126021684?text=Hola%20Firuletech%2C%20quiero%20el%20precio%20de%20un%20dibujo%20chico%20%2860%20%C3%97%2080%20cm%29%20para%20mi%20vidriera.">Pedí tu precio</a></article>
+<article><div class="esc"><i style="width:120px;height:180px">80 × 120 cm</i></div><h3>Mediano</h3><p>Hasta 1 m². Nombre con ornamentos o ilustración.</p><a href="https://wa.me/5491126021684?text=Hola%20Firuletech%2C%20quiero%20el%20precio%20de%20un%20dibujo%20mediano%20%2880%20%C3%97%20120%20cm%29%20para%20mi%20vidriera.">Pedí tu precio</a></article>
+<article><div class="esc"><i style="width:170px;height:241px">1,20 × 1,70 m</i></div><h3>Grande</h3><p>Hasta 1,20 × 1,70 m. La vidriera es el dibujo.</p><a href="https://wa.me/5491126021684?text=Hola%20Firuletech%2C%20quiero%20el%20precio%20de%20un%20dibujo%20grande%20%281%2C20%20%C3%97%201%2C70%20m%29%20para%20mi%20vidriera.">Pedí tu precio</a></article></div>
+<div class="abo"><div><h3>Vidriera de temporada</h3><strong>Consultá</strong>Un dibujo mediano nuevo cada mes, con el borrado del anterior incluido. Mínimo 3 meses.</div>
+<div><h3>Robot en vivo</h3><strong>Consultá</strong>El robot dibuja durante tu inauguración o evento, con la gente mirando.</div></div>
+<p class="cond">Para darte el precio necesito una foto de la vidriera y las medidas del vidrio. Depende del tamaño, los colores y cuánto relleno lleva el dibujo. Precio final con factura C. Se reserva con una seña del 50 %.</p></div></section>
 
 <style>
 .fe{background:var(--sun)}.fe ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:22px}.fe b{display:block;font:700 40px/1 "Oleo Script",serif;margin-bottom:6px}
@@ -158,7 +158,7 @@ $('wa').href=$('fijo').href=W+encodeURIComponent(`Hola Firuletech, quiero un boc
 if(!quiet){T.style.animation='none';T.getBoundingClientRect();T.style.animation='';cancelAnimationFrame(raf);t0=0;raf=requestAnimationFrame(step)}};
 $('f').addEventListener('input',e=>{if(e.target.id!=='svg')draw()});
 /* logo SVG: se procesa en el navegador, no se sube a ningún servidor */
-const show=(url,name)=>{logo=name;const g=$('lg');if(url)g.setAttribute('href',url);else g.removeAttribute('href');g.toggleAttribute('hidden',!url);T.toggleAttribute('hidden',!!url);$('quitar').hidden=!url;draw()};
+const show=(url,name)=>{logo=name;const g=$('lg');if(url)g.setAttribute('href',url);else g.removeAttribute('href');g.toggleAttribute('hidden',!url);T.toggleAttribute('hidden',!!url);$('fir').toggleAttribute('hidden',!!url);$('quitar').hidden=!url;draw()};
 const say=t=>{$('msg').textContent=t};
 const blanco=async txt=>{const x=new DOMParser().parseFromString(txt,'image/svg+xml'),v=x.documentElement;
 if(v.localName!=='svg'||x.querySelector('parsererror'))throw 0;
