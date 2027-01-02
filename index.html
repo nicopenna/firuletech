@@ -112,15 +112,15 @@ header a:not(.pill){display:none}header .pill{min-height:46px;padding:0 18px}
 <section class="hero" id="hero"><h1 class="sr">Un robot dibuja en vidrio, espejo y pared</h1><canvas id="c0" aria-hidden="true"></canvas>
 <div class="base"><p>Para museos, galerías de arte, locales y eventos. Con fibras finas o gruesas, lavables o permanentes.</p><a class="pill" href="https://wa.me/5491126021684?text=Hola%20Firuletech%2C%20quiero%20un%20boceto.%20Es%20para%20">Pedí el boceto gratis</a></div></section>
 
-<nav class="pu" aria-label="Elegí por dónde seguir"><a href="#museos" style="background-image:linear-gradient(#0000 45%,#120e0bd9),url(lugares/sala.jpg)"><span>Museos y&nbsp;galerías</span><small>Salas, muestras y dibujo en vivo</small></a><a href="#locales" style="background-image:linear-gradient(#0000 45%,#120e0bd9),url(lugares/bar.jpg)"><span>Locales, eventos y&nbsp;casas</span><small>13 lugares con sus ejemplos</small></a></nav>
+<nav class="pu" aria-label="Elegí por dónde seguir"><a href="#museos" style="background-image:linear-gradient(#0000 45%,#120e0bd9),url(lugares/sala.jpg)"><span>Museos y&nbsp;galerías</span><small>Textos de sala, obras y vidrieras</small></a><a href="#locales" style="background-image:linear-gradient(#0000 45%,#120e0bd9),url(lugares/bar.jpg)"><span>Locales, eventos y&nbsp;casas</span><small>13 lugares con sus ejemplos</small></a></nav>
 
-<section class="museo" id="museos"><div class="cap"><h2>Museos y&nbsp;galerías</h2><p>El robot dibuja en la sala y pasa a ser parte de la muestra.</p></div>
+<section class="museo" id="museos"><div class="cap"><h2>Museos y&nbsp;galerías</h2><p>Textos de sala y obras, dibujados directo en la pared.</p></div>
 <div class="esc" id="esc1"><img alt="" src="lugares/sala.jpg"><canvas role="img" aria-label="El robot dibuja sobre la pared blanca de una sala"></canvas></div>
 <div class="ej" id="j1" role="group" aria-label="Ejemplos para una sala"></div>
-<ul class="mu"><li><h3>Títulos de sala</h3><p>El nombre de la muestra, una cita o un gráfico, sobre la pared o el vidrio.</p></li>
-<li><h3>Dibujos de artistas</h3><p>El artista entrega un dibujo de líneas en SVG. La obra y la autoría son suyas.</p></li>
-<li><h3>Dibujo en vivo</h3><p>El robot trabaja durante la inauguración y el público ve aparecer la obra.</p></li>
-<li><h3>Vidrieras de galería</h3><p>Un dibujo que se ve desde la vereda y cambia con cada muestra.</p></li></ul>
+<ul class="mu"><li><h3>Textos de sala</h3><p>Título, autor y descripción de la obra, o el texto de apertura de la muestra.</p></li>
+<li><h3>Obras de artistas</h3><p>El artista entrega un dibujo de líneas en SVG. La obra y la autoría son suyas.</p></li>
+<li><h3>Vidrieras de galería</h3><p>El nombre de la muestra y las fechas, a la vista desde la vereda.</p></li>
+<li><h3>Dibujo en vivo</h3><p>Si querés, el robot trabaja durante la inauguración, con el público mirando.</p></li></ul>
 <a class="pill" href="https://wa.me/5491126021684?text=Hola%20Firuletech%2C%20quiero%20consultar%20por%20una%20sala%20o%20una%20muestra.">Contame tu muestra</a></section>
 
 <section class="sec loc" id="locales"><div class="cap"><h2>Locales, eventos y&nbsp;casas</h2><p>Elegí tu lugar y mirá dos ejemplos.</p></div>
@@ -195,7 +195,7 @@ fit(){const r=this.c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);t
 run({S,w,ms,park,img,guia,previos,fin}){cancelAnimationFrame(this.raf);this.w0=w;this.img=img;this.guia=guia?S:null;const T=[];let c=this.pos||park,len=0;const add=(a,b,on)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>.01){T.push([a,b,on,len,len+=on?l:l*.35])}c=b};
 if(img){const n=Math.max(5,Math.round(img.h/34)),q=img.h/n;for(let i=0;i<n;i++){const y=img.y+q*(i+.5),A=[img.x,y],B=[img.x+img.w,y];add(c,i%2?B:A,0);add(c,i%2?A:B,1)}this.q=q}
 else for(const s of S){add(c,s[0],0);for(let i=1;i<s.length;i++)add(c,s[i],s.w||w)}
-add(c,park,0);this.T=T;this.len=len;this.i=0;const g=this.ig;g.setTransform(this.d,0,0,this.d,0,0);g.clearRect(0,0,this.w,this.h);g.lineCap=g.lineJoin='round';g.lineWidth=w;for(const v of previos||[]){g.strokeStyle=v.c;g.beginPath();for(const s of v.S){g.moveTo(...s[0]);for(const p of s)g.lineTo(...p)}g.stroke()}g.strokeStyle=this.o.color;
+add(c,park,0);this.T=T;this.len=len;this.i=0;const g=this.ig;g.setTransform(this.d,0,0,this.d,0,0);g.clearRect(0,0,this.w,this.h);g.lineCap=g.lineJoin='round';g.lineWidth=w;for(const v of previos||[]){g.strokeStyle=v.c;for(const s of v.S){g.lineWidth=s.w||v.w;g.beginPath();g.moveTo(...s[0]);for(const p of s)g.lineTo(...p);g.stroke()}}g.strokeStyle=this.o.color;
 let t0=0;const f=n=>{t0=t0||n;const p=quiet?1:Math.min(1,(n-t0)/ms);this.to(p*len);if(p<1)this.raf=requestAnimationFrame(f);else if(fin)fin()};this.to(0);this.raf=requestAnimationFrame(f)}
 to(L){const g=this.ig,T=this.T;while(this.i<T.length&&T[this.i][4]<=L){const s=T[this.i++];if(s[2])this.pinta(s,1);this.pos=s[1]}
 const s=T[this.i];if(s){const k=(L-s[3])/(s[4]-s[3]);this.pos=[s[0][0]+(s[1][0]-s[0][0])*k,s[0][1]+(s[1][1]-s[0][1])*k];if(s[2])this.pinta(s,k)}else if(this.img){const m=this.img;g.clearRect(0,0,this.w,this.h);g.drawImage(m.im,m.x,m.y,m.w,m.h)}this.cuadro()}
@@ -235,7 +235,7 @@ azar=s=>()=>(s=(s*16807)%2147483647)/2147483647,
 flor=(x,y,r,n=8)=>[...C(x,y,r*.28),...rep(n,i=>giro(P(`M${r*.3} 0C${r*.5} ${-r*.42} ${r} ${-r*.36} ${r} 0C${r} ${r*.36} ${r*.5} ${r*.42} ${r*.3} 0`),x,y,i/n*2*pi))],
 rama=(d,n,l,w)=>{const p=bez(d),o=[p];for(let i=1;i<=n;i++){const j=Math.floor(p.length*i/(n+.6)),q=p[j],u=p[Math.max(0,j-3)],a=Math.atan2(q[1]-u[1],q[0]-u[0]);o.push(...hoja(q[0],q[1],a-.85,l*(1-.35*i/n),w),...hoja(q[0],q[1],a+.85,l*(1-.35*i/n),w))}const e=p[p.length-1],u=p[p.length-4];o.push(...hoja(e[0],e[1],Math.atan2(e[1]-u[1],e[0]-u[0]),l*.7,w));return o};
 /* lleva el dibujo al centro (x,z) y lo agranda hasta entrar en w × h metros; devuelve metros de pared */
-const enPared=(S,x,z,w,h)=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const s of S)for(const q of s){a=Math.min(a,q[0]);b=Math.max(b,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[1])}const k=Math.min(w/(b-a),h/(d-c));return{S:S.map(s=>s.map(q=>[x+(q[0]-(a+b)/2)*k,z-(q[1]-(c+d)/2)*k])),w:(b-a)*k,h:(d-c)*k}};
+const enPared=(S,x,z,w,h)=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const s of S)for(const q of s){a=Math.min(a,q[0]);b=Math.max(b,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[1])}const k=Math.min(w/(b-a),h/(d-c));return{S:S.map(s=>{const r=s.map(q=>[x+(q[0]-(a+b)/2)*k,z-(q[1]-(c+d)/2)*k]);r.g=s.g;return r}),w:(b-a)*k,h:(d-c)*k}};
 const BL='#fffdf8',NG='#26211c';
 /* [lugar, frase para el mensaje, imagen, [[superficie, título, x, z, color, trazos], ...]] */
 const LUG=[
@@ -283,8 +283,10 @@ const AN=['M-150 92C-120 96 -104 92 -100 70C-98 52 -104 40 -106 18C-108 -22 -76 
 'M-150 110C-128 112 -112 110 -108 98C-98 70 -108 50 -104 22C-102 4 -92 -8 -70 -10C-40 -14 -4 -6 20 -14C36 -22 38 -60 42 -96C42 -112 40 -128 46 -136C54 -130 54 -122 56 -116C72 -116 88 -108 94 -98C90 -88 76 -88 66 -84C62 -50 66 -18 56 8C50 24 42 30 42 48C42 72 46 90 52 106C42 112 32 108 30 98C26 74 26 52 16 32C-10 40 -46 40 -66 28C-76 50 -72 78 -66 104C-50 114 -20 110 0 110L150 110',
 'M-150 96C-110 96 -84 98 -60 94C-44 90 -30 84 -22 66C-52 62 -76 72 -128 78C-98 48 -70 30 -48 2C-28 -26 0 -44 30 -50C34 -78 66 -90 88 -72C98 -66 112 -60 130 -56C114 -50 104 -48 98 -42C94 0 76 42 30 58C4 66 -6 30 -52 24C-20 40 14 30 30 0C40 -18 24 -34 6 -18C-10 0 -30 14 -52 24C-20 52 10 64 30 58C34 72 30 84 24 94C44 98 90 96 150 96',
 'M-160 70C-136 74 -122 66 -112 46C-104 8 -70 -28 -16 -34C36 -38 78 -14 92 20C78 30 66 40 50 42C66 10 54 -14 34 -28C44 0 38 26 20 44C28 10 18 -14 0 -34C6 0 2 24 -12 46C-8 12 -16 -14 -34 -30C-30 0 -36 26 -48 48C-46 18 -52 -4 -66 -14C-64 10 -72 30 -84 50C-76 58 -74 66 -80 76C-66 80 -58 72 -54 52C-20 56 20 52 46 46C48 58 46 68 42 76C56 80 64 70 66 50C78 44 90 36 98 28C96 12 102 -2 110 -8C114 4 112 14 110 22C130 28 148 44 164 62C142 62 120 62 100 50C92 62 96 76 120 76L170 76'];
-const MUS=[['Animales de un solo trazo','Carpincho, guanaco, hornero y mulita. Una línea cada uno.',()=>AN.flatMap((a,i)=>P(a).map(l=>l.map(q=>[q[0]+(i%2)*370,q[1]+(i>1?270:0)])))],
-['Título de sala','El nombre de la muestra, grande y legible desde lejos.',()=>[...T('Un solo trazo',2,0,-20,290),...L(-145,24,145,24),...T('Muestra de dibujo',2,-52,62,186)]]];
+/* renglón alineado a la izquierda; g = grosor relativo del trazo */
+const I=(t,y,k,g)=>{const q=linea(t,2);return q.S.map(l=>{const r=l.map(p=>[(p[0]-q.a)*k,y+p[1]*k]);r.g=g;return r})};
+const MUS=[['Texto de sala','Título, autor y descripción de la obra.',()=>[...I('Un solo trazo',0,.062,1.05),...I('Nombre del artista, 2027',44,.027,.62),...I('Cuatro animales de la región,',92,.0225,.48),...I('dibujados sin levantar la fibra.',118,.0225,.48),...I('Cada línea empieza en el suelo',144,.0225,.48),...I('y vuelve a él.',170,.0225,.48)]],
+['Obra en la pared','El dibujo de un artista, llevado a la sala. Ejemplo: animales de una sola línea.',()=>AN.flatMap((a,i)=>P(a).map(l=>l.map(q=>[q[0]+(i%2)*370,q[1]+(i>1?270:0)])))]];
 
 return{LUG,MUS,enPared,BL,NG}})();
 /* ---------- Escenas ----------
@@ -293,12 +295,12 @@ class Escena{constructor(caja,bot){this.caja=caja;this.im=caja.querySelector('im
 poner(ej,i=0,sigue=true){this.ej=ej;this.hechos=[];this.bot.innerHTML=ej.map((q,n)=>`<button type="button" data-n="${n}" aria-pressed="false"><b>${q[1]}</b><span>${q[0]}</span></button>`).join('');[...this.bot.children].forEach(b=>b.onclick=()=>{this.hechos=this.hechos.filter(n=>n!=+b.dataset.n);this.dibujar(+b.dataset.n,false)});this.dibujar(i,sigue)}
 dibujar(i,sigue){clearTimeout(this.tm);this.i=i;const q=this.ej[i],R=this.R;[...this.bot.children].forEach((b,n)=>b.setAttribute('aria-pressed',n==i));R.fit();const k=this.k=Math.max(R.w/1440,R.h/900),W2=1440*k,H2=900*k,lib=(W2-R.w)/2,pan=Math.max(-lib,Math.min(lib,-q[2]*257*k));
 Object.assign(this.im.style,{width:W2+'px',height:H2+'px',left:(R.w-W2)/2+pan+'px',top:(R.h-H2)/2+'px'});
-const aPx=([x,z])=>[R.w/2+pan+x*257*k,R.h/2+(1.45-z)*257*k],hacer=e=>{const r=enPared(e[7](),e[2],e[3],e[4],e[5]);r.S=r.S.map(s=>s.map(aPx));return r},d=hacer(q),alto=Math.min(3.02,q[3]+d.h/2+.34),a=Math.min(1,d.w/2+.38);
-this.mot=[aPx([q[2]-a,alto]),aPx([q[2]+a,alto])];R.o.color=q[6];R.o.correa=R.o.pin=q[6]==BL?'#ffffffcc':'#26211ccc';R.pos=null;const w=Math.max(1.5,3.3*k);
+const w=Math.max(1.5,3.3*k),aPx=([x,z])=>[R.w/2+pan+x*257*k,R.h/2+(1.45-z)*257*k],hacer=e=>{const r=enPared(e[7](),e[2],e[3],e[4],e[5]);r.S=r.S.map(s=>{const o=s.map(aPx);o.w=w*(s.g||1);return o});return r},d=hacer(q),alto=Math.min(3.02,q[3]+d.h/2+.34),a=Math.min(1,d.w/2+.38);
+this.mot=[aPx([q[2]-a,alto]),aPx([q[2]+a,alto])];R.o.color=q[6];R.o.correa=R.o.pin=q[6]==BL?'#ffffffcc':'#26211ccc';R.pos=null;
 R.run({S:d.S,w,ms:this.ms||6500,guia:0,park:aPx([q[2],alto-.16]),previos:this.hechos.filter(n=>n!=i).map(n=>({S:hacer(this.ej[n]).S,c:this.ej[n][6],w})),fin:()=>{if(!this.hechos.includes(i))this.hechos.push(i);if(sigue&&i+1<this.ej.length)this.tm=setTimeout(()=>this.dibujar(i+1,true),900)}})}
 otra(){if(this.ej){const h=this.hechos;this.dibujar(this.i,false);this.hechos=h}}}
 const E1=new Escena($('esc1'),$('j1')),E2=new Escena($('esc2'),$('j2'));E1.ms=9000;
-const sala=()=>E1.poner(MUS.map(([t,d,f],i)=>[d,t,i?-.72:.85,i?1.75:1.62,1.2,1.5,NG,f]));
+const sala=()=>E1.poner(MUS.map(([t,d,f],i)=>[d,t,i?.98:-.45,i?1.66:1.7,1.2,1.5,NG,f]),0,false);
 let lugar=-1;const ir=i=>{lugar=i;const[n,mi,im,ej]=LUG[i];[...$('lis').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));const c=$('esc2'),g=c.querySelector('img');c.classList.add('cam');clearTimeout(E2.tm);cancelAnimationFrame(E2.R.raf);c.querySelector('canvas').setAttribute('aria-label',n+': '+ej.map(e=>e[1]).join('. '));
 $('wl').textContent='Quiero algo así para '+mi;$('wl').href=W+encodeURIComponent('Hola Firuletech, vi los ejemplos de "'+n+'" y quiero algo así para '+mi+'.');
 g.src='lugares/'+im+'.jpg';g.decode().catch(()=>{}).then(()=>{if(lugar!==i)return;c.classList.remove('cam');E2.poner(ej)})};
